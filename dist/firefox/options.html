@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>myDRE BastClip — Settings</title>
+<style>
+  :root { color-scheme: light dark; --accent: #0063B1; --ok: #107C10; --muted: #6b6b6b; --border: rgba(128,128,128,.25); }
+  body { max-width: 520px; margin: 0 auto; padding: 16px; font: 13px/1.45 system-ui, sans-serif; }
+  h1 { font-size: 16px; margin: 0 0 12px; }
+  h2 { font-size: 13px; margin: 16px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-weight: 500; margin-bottom: 3px; }
+  .field.check label { display: flex; align-items: center; gap: 8px; font-weight: 400; cursor: pointer; }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  input[type="number"], select, textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 5px 7px; border: 1px solid var(--border); border-radius: 4px; }
+  textarea { height: 70px; font: 12px ui-monospace, Consolas, monospace; resize: vertical; }
+  .presets { display: flex; gap: 6px; margin-bottom: 8px; }
+  .presets button { padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px; background: transparent; cursor: pointer; font-size: 12px; }
+  .presets button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .actions { display: flex; gap: 8px; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+  button.primary { padding: 6px 16px; border: 0; border-radius: 4px; background: var(--accent); color: #fff; cursor: pointer; font-weight: 600; }
+  button.secondary { padding: 6px 12px; border: 1px solid var(--border); border-radius: 4px; background: transparent; cursor: pointer; }
+  #status { margin-left: auto; font-size: 12px; color: var(--ok); }
+</style>
+</head>
+<body>
+  <h1>myDRE BastClip Settings</h1>
+
+  <h2>Behavior</h2>
+  <div class="field check">
+    <label><input type="checkbox" id="directTypeOnClick"> Direct-type on toolbar icon click</label>
+    <div class="hint">When enabled, clicking the extension icon immediately types your clipboard into the active Bastion session.</div>
+  </div>
+  <div class="field check">
+    <label><input type="checkbox" id="autoShowOnBastion"> Auto-show floating panel on Bastion sessions</label>
+    <div class="hint">Automatically displays a compact BastClip panel whenever an allowed Azure Bastion tab opens.</div>
+  </div>
+  <div class="field">
+    <label for="defaultMode">Default paste mode</label>
+    <select id="defaultMode">
+      <option value="block">Terminal block (Linux shell — bracketed paste)</option>
+      <option value="lines">Line by line (Windows, PowerShell, editors)</option>
+    </select>
+  </div>
+
+  <h2>Typing Speed</h2>
+  <div class="presets">
+    <button type="button" data-key="0" data-line="50">Fast (0 ms)</button>
+    <button type="button" data-key="5" data-line="100">Balanced (5 ms)</button>
+    <button type="button" data-key="15" data-line="150">Safe (15 ms)</button>
+  </div>
+  <div class="grid">
+    <div class="field">
+      <label for="keyDelayMs">Delay between keys (ms)</label>
+      <input type="number" id="keyDelayMs" min="0" max="200" step="1">
+    </div>
+    <div class="field">
+      <label for="lineDelayMs">Pause after Enter in line mode (ms)</label>
+      <input type="number" id="lineDelayMs" min="0" max="2000" step="10">
+    </div>
+  </div>
+
+  <h2>Limits &amp; Hosts</h2>
+  <div class="grid">
+    <div class="field">
+      <label for="maxChars">Max characters per paste</label>
+      <input type="number" id="maxChars" min="100" max="50000" step="100">
+    </div>
+    <div class="field">
+      <label for="tabSpaces">Spaces per Tab</label>
+      <input type="number" id="tabSpaces" min="1" max="8" step="1">
+    </div>
+  </div>
+  <div class="field">
+    <label for="allowedHosts">Allowed host suffixes (one per line)</label>
+    <textarea id="allowedHosts" spellcheck="false"></textarea>
+  </div>
+
+  <div class="actions">
+    <button id="save" class="primary">Save Settings</button>
+    <button id="reset" class="secondary">Reset to Defaults</button>
+    <span id="status"></span>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

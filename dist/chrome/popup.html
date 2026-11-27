@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; --accent: #0063B1; --warn: #C50F1F; --muted: #6b6b6b; --border: rgba(128,128,128,.25); }
+  body { width: 440px; margin: 0; padding: 12px; font: 13px system-ui, sans-serif; }
+  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  h1 { font-size: 14px; margin: 0; }
+  #open-options { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; cursor: pointer; }
+  #open-options:hover { color: inherit; border-color: currentColor; }
+  #target { color: var(--muted); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  textarea { width: 100%; box-sizing: border-box; height: 170px; font: 12px ui-monospace, Consolas, monospace; resize: vertical; }
+  #info { color: var(--muted); margin: 6px 0; }
+  #warn { color: var(--warn); margin: 6px 0; min-height: 1em; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  button.primary { padding: 6px 14px; border: 0; border-radius: 4px; background: var(--accent); color: #fff; cursor: pointer; font-weight: 600; }
+  button.primary:disabled { opacity: .45; cursor: default; }
+  button.ghost { padding: 5px 10px; border: 1px solid var(--border); border-radius: 4px; background: transparent; color: inherit; cursor: pointer; font-size: 12px; }
+  #stop { background: var(--warn); display: none; }
+  .hint { color: var(--muted); font-size: 11px; margin-left: auto; }
+  .mode { display: flex; gap: 6px; align-items: center; margin: 0 0 8px; }
+  .mode select { flex: 1; font: inherit; padding: 3px; }
+  .toggles { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12px; }
+  .toggles label { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>myDRE BastClip</h1>
+    <button id="open-options" title="Open Settings">⚙ Settings</button>
+  </div>
+  <div id="target">Checking tab…</div>
+  <label class="mode">Mode
+    <select id="mode">
+      <option value="block">Terminal block (Linux shell)</option>
+      <option value="lines">Line by line (Windows, PowerShell, editors)</option>
+    </select>
+  </label>
+  <textarea id="text" spellcheck="false" placeholder="Paste text here (Ctrl+V)"></textarea>
+  <div id="info"></div>
+  <div id="warn"></div>
+  <div class="row">
+    <button id="go" class="primary" disabled>Type into session</button>
+    <button id="stop" class="primary">Stop typing</button>
+    <button id="clear" class="ghost">Clear</button>
+    <span class="hint">Ctrl+Enter to type · Alt+Shift+X to stop</span>
+  </div>
+  <div class="toggles">
+    <label>
+      <input type="checkbox" id="direct-type">
+      Direct-type on next icon click (right-click icon to change back)
+    </label>
+    <label>
+      <input type="checkbox" id="auto-show">
+      Auto-show floating panel when a Bastion session opens
+    </label>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

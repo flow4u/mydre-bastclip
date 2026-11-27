@@ -1,0 +1,10 @@
+{
+  "name": "mydre-bastclip",
+  "version": "2.0.0",
+  "description": "One-way copy/paste (local to remote) for myDRE Azure Bastion web sessions in Chrome and Firefox.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

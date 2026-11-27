@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "myDRE BastClip",
+  "version": "2.0.0",
+  "description": "Types text into myDRE workspace VMs through Azure Bastion web sessions. One-way: local to remote only.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bastclip@mydre.org",
+      "strict_min_version": "121.0"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "clipboardRead",
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://*.bastion.azure.com/*"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "myDRE BastClip",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      }
+    },
+    "abort-typing": {
+      "suggested_key": {
+        "default": "Alt+Shift+X"
+      },
+      "description": "Stop typing"
+    }
+  }
+}
