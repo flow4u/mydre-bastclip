@@ -5,6 +5,8 @@ const $ = (id) => document.getElementById(id);
 init();
 
 async function init() {
+  const ver = chrome.runtime.getManifest?.().version;
+  if (ver) $('ver').textContent = `v${ver}`;
   const [s, managed] = await Promise.all([getSettings(), getManagedSettings()]);
   populate(s);
 

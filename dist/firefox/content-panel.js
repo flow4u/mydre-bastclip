@@ -58,7 +58,7 @@
     </style>
     <div class="panel">
       <div class="bar" id="bar">
-        <strong>myDRE BastClip</strong>
+        <strong>myDRE BastClip <span id="ver" style="font-weight:400;opacity:.85;font-size:11px;"></span></strong>
         <button id="gear" title="Settings">⚙</button>
         <button id="min" title="Minimize">–</button>
         <button id="close" title="Close">×</button>
@@ -90,6 +90,8 @@
   document.documentElement.appendChild(host);
 
   const $ = (id) => shadow.getElementById(id);
+  const ver = chrome.runtime.getManifest?.().version;
+  if (ver) $('ver').textContent = `v${ver}`;
 
   // Draggable header
   let dragging = false, ox = 0, oy = 0;

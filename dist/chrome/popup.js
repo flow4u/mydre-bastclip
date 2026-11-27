@@ -6,6 +6,8 @@ let tab, settings, allowed = false;
 init();
 
 async function init() {
+  const ver = chrome.runtime.getManifest?.().version;
+  if (ver) $('ver').textContent = `v${ver}`;
   settings = await getSettings();
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   allowed = !!tab && isAllowedUrl(tab.url, settings.allowedHosts);

@@ -7,6 +7,8 @@
   body { width: 440px; margin: 0; padding: 12px; font: 13px system-ui, sans-serif; }
   .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
   h1 { font-size: 14px; margin: 0; }
+  .ver { font-size: 11px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+  .footer { margin-top: 8px; font-size: 11px; color: var(--muted); text-align: right; }
   #open-options { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; cursor: pointer; }
   #open-options:hover { color: inherit; border-color: currentColor; }
   #target { color: var(--muted); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -27,7 +29,7 @@
 </head>
 <body>
   <div class="header">
-    <h1>myDRE BastClip</h1>
+    <h1>myDRE BastClip <span id="ver" class="ver"></span></h1>
     <button id="open-options" title="Open Settings">⚙ Settings</button>
   </div>
   <div id="target">Checking tab…</div>
@@ -56,6 +58,7 @@
       Auto-show floating panel when a Bastion session opens
     </label>
   </div>
+  <div class="footer">Based on work by code-with-kunalk</div>
   <script type="module" src="popup.js"></script>
 </body>
 </html>

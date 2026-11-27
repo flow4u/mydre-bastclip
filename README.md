@@ -1,4 +1,4 @@
-# myDRE BastClip
+# myDRE BastClip `v2.0.0`
 
 **One-way copy/paste (local → remote) for myDRE Azure Bastion web sessions.**
 
@@ -75,3 +75,9 @@ npm run build
 ├── build.mjs        # Zero-dependency build script
 └── package.json
 ```
+
+---
+
+## Credits
+
+Based on original work by **[code-with-kunalk](https://github.com/code-with-kunalk)**.
