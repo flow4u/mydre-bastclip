@@ -2,7 +2,7 @@
 
 **One-way copy/paste (local → remote) for myDRE Azure Bastion web sessions.**
 
-Azure Bastion sessions in myDRE often block regular copy/paste for security. **myDRE BastClip** lets you safely paste text or commands from your computer into your remote myDRE VM by typing them into the Bastion browser tab — strictly **one-way** (local to remote only).
+Azure Bastion sessions allow for two-way copy-paste and is therefore disabled. We understand that you want to be able to copy-paste instructions, scripts and snippets from your local environment to a myDRE VM. **myDRE BastClip** lets you safely paste text or commands from your computer into your remote myDRE VM by typing them into the Bastion browser tab — strictly **one-way** (local to remote only).
 
 ---
 
