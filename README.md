@@ -9,7 +9,9 @@ Azure Bastion sessions in myDRE often block regular copy/paste for security. **m
 ## How to Install (No coding tools needed)
 
 ### Step 1: Download & Unzip
-1. Download the extension: **[Download ZIP](https://github.com/flow4u/mydre-bastclip/archive/refs/heads/main.zip)** *(or click the green **Code** button above → **Download ZIP**)*.
+1. Download the ZIP for your browser:
+   - **Chrome / Microsoft Edge:** **[Download mydre-bastclip-chrome.zip](https://github.com/flow4u/mydre-bastclip/raw/main/dist/mydre-bastclip-chrome.zip)**
+   - **Firefox:** **[Download mydre-bastclip-firefox.zip](https://github.com/flow4u/mydre-bastclip/raw/main/dist/mydre-bastclip-firefox.zip)**
 2. Unzip the downloaded file into a **permanent folder** on your computer — for example:
    - **Windows:** `C:\Users\<your-name>\Documents\myDRE-BastClip`
    - **macOS / Linux:** `~/Documents/myDRE-BastClip`
@@ -22,13 +24,13 @@ Azure Bastion sessions in myDRE often block regular copy/paste for security. **m
 1. Open `chrome://extensions` (in Edge: `edge://extensions`).
 2. Turn on **Developer mode** (toggle in the top-right corner).
 3. Click **Load unpacked**.
-4. Open the folder you unzipped and select **`dist/chrome`**.
+4. Select the **`myDRE-BastClip`** folder you just unzipped.
 5. Pin **myDRE BastClip** to your toolbar (puzzle-piece icon → pin) for easy access.
 
 #### Firefox
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…**.
-3. Open the folder you unzipped and select **`dist/firefox/manifest.json`**.
+3. Open the **`myDRE-BastClip`** folder you unzipped and select **`manifest.json`**.
 
 > **Note for Firefox:** Temporary add-ons stay loaded until you restart Firefox.
 
