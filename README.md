@@ -9,9 +9,10 @@ Azure Bastion sessions allow for two-way copy-paste and is therefore disabled. W
 ## How to Install (No coding tools needed)
 
 ### Step 1: Download & Unzip
+
 1. Download the ZIP for your browser:
-   - **Chrome / Microsoft Edge:** **[Download mydre-bastclip-chrome.zip](https://github.com/flow4u/mydre-bastclip/raw/main/dist/mydre-bastclip-chrome.zip)**
-   - **Firefox:** **[Download mydre-bastclip-firefox.zip](https://github.com/flow4u/mydre-bastclip/raw/main/dist/mydre-bastclip-firefox.zip)**
+   - **Chrome / Microsoft Edge:** [**Download mydre-bastclip-chrome.zip**](https://github.com/flow4u/mydre-bastclip/raw/main/dist/mydre-bastclip-chrome.zip)
+   - **Firefox:** [**Download mydre-bastclip-firefox.zip**](https://github.com/flow4u/mydre-bastclip/raw/main/dist/mydre-bastclip-firefox.zip)
 2. Unzip the downloaded file into a **permanent folder** on your computer — for example:
    - **Windows:** `C:\Users\<your-name>\Documents\myDRE-BastClip`
    - **macOS / Linux:** `~/Documents/myDRE-BastClip`
@@ -21,16 +22,18 @@ Azure Bastion sessions allow for two-way copy-paste and is therefore disabled. W
 ### Step 2: Add to Your Browser
 
 #### Chrome / Microsoft Edge
+
 1. Open `chrome://extensions` (in Edge: `edge://extensions`).
 2. Turn on **Developer mode** (toggle in the top-right corner).
 3. Click **Load unpacked**.
-4. Select the **`myDRE-BastClip`** folder you just unzipped.
+4. Select the `myDRE-BastClip` folder you just unzipped.
 5. Pin **myDRE BastClip** to your toolbar (puzzle-piece icon → pin) for easy access.
 
 #### Firefox
+
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…**.
-3. Open the **`myDRE-BastClip`** folder you unzipped and select **`manifest.json`**.
+3. Open the `myDRE-BastClip` folder you unzipped and select `manifest.json`.
 
 > **Note for Firefox:** Temporary add-ons stay loaded until you restart Firefox.
 
@@ -45,9 +48,10 @@ Azure Bastion sessions allow for two-way copy-paste and is therefore disabled. W
    - **Terminal block** — best for Linux shells (pastes everything at the prompt without running until you press Enter).
    - **Line by line** — best for Windows, PowerShell, or text editors.
 5. Click **Type into session** (or press `Ctrl+Enter`).
-6. Need to cancel mid-paste? Press **`Alt+Shift+X`** at any time.
+6. Need to cancel mid-paste? Press `Alt+Shift+X` at any time.
 
 ### Handy Features
+
 - **One-click typing:** Check **Direct-type on next icon click** to paste straight into your Bastion session the next time you click the icon.
 - **Auto-show panel:** Check **Auto-show floating panel** to automatically show a compact, draggable paste box whenever a Bastion session opens.
 - **Right-click Settings:** Right-click the extension icon at any time to toggle options or open **Settings…** (speed presets, delays, character limit, allowed hosts).
@@ -57,6 +61,7 @@ Azure Bastion sessions allow for two-way copy-paste and is therefore disabled. W
 ## For Developers / Advanced Users
 
 ### Clone & Build from Source
+
 Requires [Node.js](https://nodejs.org/) (v18+).
 
 ```bash
@@ -82,4 +87,4 @@ npm run build
 
 ## Credits
 
-Based on original work by **[code-with-kunalk](https://github.com/code-with-kunalk)**.
+Based on original work by anDREa dev-team.
