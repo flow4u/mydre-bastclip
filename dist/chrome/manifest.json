@@ -5,7 +5,6 @@
   "description": "Types text into myDRE workspace VMs through Azure Bastion web sessions. One-way: local to remote only.",
   "minimum_chrome_version": "116",
   "permissions": [
-    "debugger",
     "activeTab",
     "tabs",
     "scripting",
