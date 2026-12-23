@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "allowedHosts": {
+      "title": "Allowed host suffixes",
+      "description": "Typing is only allowed into HTTPS tabs whose hostname equals or ends with one of these.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "maxChars": {
+      "title": "Maximum characters per paste",
+      "type": "integer"
+    },
+    "keyDelayMs": {
+      "title": "Delay between keystrokes (ms)",
+      "type": "integer"
+    },
+    "lineDelayMs": {
+      "title": "Pause after each Enter in line-by-line mode (ms)",
+      "type": "integer"
+    },
+    "defaultMode": {
+      "title": "Default paste mode",
+      "description": "block = bracketed paste for Linux terminals; lines = Enter after each line.",
+      "type": "string",
+      "enum": ["block", "lines"]
+    },
+    "tabSpaces": {
+      "title": "Spaces to type in place of a Tab character",
+      "type": "integer"
+    },
+    "directTypeOnClick": {
+      "title": "Direct-type on toolbar icon click",
+      "type": "boolean"
+    },
+    "autoShowOnBastion": {
+      "title": "Auto-show floating panel on Bastion sessions",
+      "type": "boolean"
+    }
+  }
+}

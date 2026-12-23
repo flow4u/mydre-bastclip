@@ -13,6 +13,7 @@ Azure Bastion sessions allow for two-way copy-paste and is therefore disabled. W
 1. Download the ZIP for your browser:
    - **Chrome / Microsoft Edge:** [**Download mydre-bastclip-chrome.zip**](https://github.com/flow4u/mydre-bastclip/raw/main/dist/mydre-bastclip-chrome.zip)
    - **Firefox:** [**Download mydre-bastclip-firefox.zip**](https://github.com/flow4u/mydre-bastclip/raw/main/dist/mydre-bastclip-firefox.zip)
+   - **Safari (macOS):** Build the native macOS wrapper app from source with `npm run build:safari` (no Xcode required; only macOS Command Line Tools), or download [**mydre-bastclip-safari.zip**](https://github.com/flow4u/mydre-bastclip/raw/main/dist/mydre-bastclip-safari.zip) to load as a temporary extension.
 2. Unzip the downloaded file into a **permanent folder** on your computer — for example:
    - **Windows:** `C:\Users\<your-name>\Documents\myDRE-BastClip`
    - **macOS / Linux:** `~/Documents/myDRE-BastClip`
@@ -36,6 +37,14 @@ Azure Bastion sessions allow for two-way copy-paste and is therefore disabled. W
 3. Open the `myDRE-BastClip` folder you unzipped and select `manifest.json`.
 
 > **Note for Firefox:** Temporary add-ons stay loaded until you restart Firefox.
+
+#### Safari (macOS)
+
+1. Run `npm run build:safari` to build `dist/safari-app/myDRE BastClip.app` (optionally drag it to `/Applications` and open it once).
+2. In Safari, open **Settings → Advanced** and enable **Show features for web developers**.
+3. In the menu bar, click **Develop → Allow Unsigned Extensions** (needed for locally signed builds; Safari resets this when quit). Alternatively, load the unzipped `dist/safari/` folder directly via **Develop → Add Temporary Extension…**.
+4. Open **Safari → Settings → Extensions**, enable **myDRE BastClip**, and grant permission for `bastion.azure.com`.
+5. On macOS Safari, press `Ctrl+Shift+Y` to open the popup and `Ctrl+Shift+X` to stop typing.
 
 ---
 
@@ -70,14 +79,15 @@ cd mydre-bastclip
 npm run build
 ```
 
-`npm run build` runs `build.mjs` and regenerates the ready-to-load `dist/chrome/` and `dist/firefox/` folders from `src/`, `assets/`, and `manifests/`.
+`npm run build` runs `build.mjs` and regenerates the ready-to-load `dist/chrome/`, `dist/firefox/`, and `dist/safari/` folders from `src/`, `assets/`, and `manifests/`. Run `npm run build:safari` to also compile and ad-hoc sign `dist/safari-app/myDRE BastClip.app` (requires macOS Command Line Tools, no Xcode).
 
 ### Project Structure
 
 ```text
 ├── assets/          # Extension icons (16, 48, 128 px)
-├── dist/            # Pre-built Chrome & Firefox packages (ready to load)
-├── manifests/       # Browser-specific MV3 manifests (chrome.json, firefox.json)
+├── dist/            # Pre-built Chrome, Firefox & Safari packages (ready to load)
+├── manifests/       # Browser-specific MV3 manifests (chrome.json, firefox.json, safari.json)
+├── safari/          # Native macOS wrapper app, Swift handler, plists & build script
 ├── src/             # Shared extension source (background, popup, options, panels)
 ├── build.mjs        # Zero-dependency build script
 └── package.json

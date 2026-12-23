@@ -44,6 +44,13 @@
       composed: true,
       ...init,
     });
+    // WebKit/Safari ignores keyCode and which in KeyboardEventInit (leaving them 0).
+    if (init.keyCode !== undefined && ev.keyCode !== init.keyCode) {
+      Object.defineProperty(ev, 'keyCode', { get: () => init.keyCode });
+    }
+    if (init.which !== undefined && ev.which !== init.which) {
+      Object.defineProperty(ev, 'which', { get: () => init.which });
+    }
     target.dispatchEvent(ev);
   }
 
@@ -90,6 +97,7 @@
       (async () => {
         const target = getTarget();
         if (target.focus) target.focus();
+        await sleep(100);
         const shiftHeldRef = { value: false };
         let typed = 0;
 

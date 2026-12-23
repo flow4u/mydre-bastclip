@@ -1,8 +1,21 @@
-import { cpSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 
-const TARGETS = ['chrome', 'firefox'];
+const TARGETS = ['chrome', 'firefox', 'safari'];
+
+function bundleClassicBackground() {
+  const stripEsm = (code) =>
+    code
+      .replace(/^import\s+.*?from\s+['"][^'"]+['"];?\s*$/gm, '')
+      .replace(/^export\s+(?=(?:async\s+)?(?:function|const|let|var)\b)/gm, '');
+
+  const keymap = stripEsm(readFileSync(join('src', 'keymap.js'), 'utf8'));
+  const common = stripEsm(readFileSync(join('src', 'common.js'), 'utf8'));
+  const background = stripEsm(readFileSync(join('src', 'background.js'), 'utf8'));
+
+  return `// Classic bundled background service worker for Safari MV3 compatibility.\n(() => {\n${keymap}\n${common}\n${background}\n})();\n`;
+}
 
 for (const target of TARGETS) {
   const outDir = join('dist', target);
@@ -15,6 +28,11 @@ for (const target of TARGETS) {
   // Copy shared source files and icon assets
   cpSync('src', outDir, { recursive: true });
   cpSync('assets', outDir, { recursive: true });
+
+  // Safari MV3 service workers are much more reliable as a classic single-file script.
+  if (target === 'safari') {
+    writeFileSync(join(outDir, 'background.js'), bundleClassicBackground(), 'utf8');
+  }
 
   // Copy browser-specific manifest
   copyFileSync(join('manifests', `${target}.json`), join(outDir, 'manifest.json'));

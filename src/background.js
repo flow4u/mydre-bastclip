@@ -46,14 +46,14 @@ async function syncContextMenus() {
   } catch (_) { /* menu not yet created */ }
 }
 
-chrome.runtime.onInstalled.addListener(() => { setupContextMenus(); });
-chrome.runtime.onStartup.addListener(() => { setupContextMenus(); });
+chrome.runtime?.onInstalled?.addListener(() => { setupContextMenus(); });
+chrome.runtime?.onStartup?.addListener(() => { setupContextMenus(); });
 
-chrome.storage.onChanged.addListener((changes, area) => {
+chrome.storage?.onChanged?.addListener((changes, area) => {
   if (area === 'local' && changes.settings) syncContextMenus();
 });
 
-chrome.contextMenus?.onClicked.addListener(async (info) => {
+chrome.contextMenus?.onClicked?.addListener(async (info) => {
   if (info.menuItemId === MENU_DIRECT) {
     await saveSettings({ directTypeOnClick: !!info.checked });
     flashBadge(info.checked ? '1-CLK' : 'POPUP', '#0063B1');
@@ -67,7 +67,7 @@ chrome.contextMenus?.onClicked.addListener(async (info) => {
 
 // --- Auto-show Floating Panel on Bastion Tabs ---
 
-chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
+chrome.tabs?.onUpdated?.addListener(async (tabId, changeInfo, tab) => {
   if (changeInfo.status !== 'complete' || !tab.url) return;
   const s = await getSettings();
   if (!s.autoShowOnBastion) return;
@@ -82,12 +82,38 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
   }
 });
 
+const NATIVE_APP_ID = 'org.mydre.bastclip';
+
+async function readNativeClipboard() {
+  try {
+    if (globalThis.browser?.runtime?.sendNativeMessage) {
+      const res = await globalThis.browser.runtime.sendNativeMessage(NATIVE_APP_ID, { action: 'readClipboard' });
+      if (res && typeof res.text === 'string') return { ok: true, text: res.text };
+      return { ok: false };
+    }
+    if (chrome.runtime?.sendNativeMessage) {
+      const res = await new Promise((resolve) => {
+        chrome.runtime.sendNativeMessage(NATIVE_APP_ID, { action: 'readClipboard' }, (r) => {
+          if (chrome.runtime.lastError) resolve(null);
+          else resolve(r);
+        });
+      });
+      if (res && typeof res.text === 'string') return { ok: true, text: res.text };
+    }
+  } catch (_) { /* native handler unavailable (e.g. Chrome/Firefox or temporary Safari extension) */ }
+  return { ok: false };
+}
+
 // --- Messages & Commands ---
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === 'type') {
     const tabId = msg.tabId ?? sender.tab?.id;
     handleType(tabId, msg.text, msg.mode, sendResponse);
+    return true;
+  }
+  if (msg.type === 'read-clipboard') {
+    readNativeClipboard().then(sendResponse);
     return true;
   }
   if (msg.type === 'status') {
@@ -106,7 +132,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 });
 
-chrome.commands.onCommand.addListener((cmd) => {
+chrome.commands?.onCommand?.addListener((cmd) => {
   if (cmd === 'abort-typing') abortJob();
 });
 
@@ -177,8 +203,14 @@ async function typeWithContentScript(tabId, text, { delayMs, lineDelayMs = 0, mo
 }
 
 function setBadge(text, color) {
-  chrome.action.setBadgeText({ text });
-  if (color) chrome.action.setBadgeBackgroundColor({ color });
+  try {
+    const p1 = chrome.action.setBadgeText?.({ text });
+    if (p1?.catch) p1.catch(() => {});
+    if (color && chrome.action.setBadgeBackgroundColor) {
+      const p2 = chrome.action.setBadgeBackgroundColor({ color });
+      if (p2?.catch) p2.catch(() => {});
+    }
+  } catch (_) { /* unsupported in some browsers */ }
 }
 
 function flashBadge(text, color) {

@@ -39,19 +39,20 @@
       <option value="lines">Line by line (Windows, PowerShell, editors)</option>
     </select>
   </label>
-  <textarea id="text" spellcheck="false" placeholder="Paste text here (Ctrl+V)"></textarea>
+  <textarea id="text" spellcheck="false" placeholder="Paste text here (Ctrl+V / ⌘V)"></textarea>
   <div id="info"></div>
   <div id="warn"></div>
   <div class="row">
     <button id="go" class="primary" disabled>Type into session</button>
     <button id="stop" class="primary">Stop typing</button>
+    <button id="paste" class="ghost">Paste</button>
     <button id="clear" class="ghost">Clear</button>
-    <span class="hint">Ctrl+Enter to type · Alt+Shift+X to stop</span>
+    <span class="hint">Ctrl/⌘+Enter to type · ⌃⇧X / Alt+Shift+X to stop</span>
   </div>
   <div class="toggles">
     <label>
       <input type="checkbox" id="direct-type">
-      Direct-type on next icon click (right-click icon to change back)
+      Direct-type on next icon click (change back via Settings or any non-Bastion tab)
     </label>
     <label>
       <input type="checkbox" id="auto-show">

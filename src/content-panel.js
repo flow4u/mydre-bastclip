@@ -139,23 +139,37 @@
   $('auto-show').addEventListener('change', () => saveToggle('autoShowOnBastion', $('auto-show').checked));
   $('mode').addEventListener('change', () => chrome.storage.local.set({ mode: $('mode').value }));
 
+  const IS_SAFARI = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+  const withTimeout = (promise, ms) =>
+    Promise.race([
+      promise,
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms)),
+    ]);
+
   let lastClip = '';
 
   async function syncClipboard(showError = false) {
     // Don't overwrite while the user is actively typing in the textarea
     if (!showError && shadow.activeElement === $('text')) return;
-    try {
-      const clip = await navigator.clipboard.readText();
-      if (clip && (showError || clip !== lastClip)) {
-        lastClip = clip;
-        $('text').value = clip;
-        $('warn').textContent = '';
-        updateInfo();
-      }
-    } catch (_) {
-      if (showError) {
-        $('warn').textContent = 'Clipboard read blocked — press Ctrl+V in the box.';
-      }
+    let clip = '';
+    if (!IS_SAFARI || showError) {
+      try {
+        clip = await withTimeout(navigator.clipboard.readText(), showError ? 1500 : 300);
+      } catch (_) { /* fall back to native clipboard */ }
+    }
+    if (!clip) {
+      try {
+        const native = await withTimeout(chrome.runtime.sendMessage({ type: 'read-clipboard' }), 400);
+        if (native?.ok && native.text) clip = native.text;
+      } catch (_) { /* ignore */ }
+    }
+    if (clip && (showError || clip !== lastClip)) {
+      lastClip = clip;
+      $('text').value = clip;
+      $('warn').textContent = '';
+      updateInfo();
+    } else if (!clip && showError) {
+      $('warn').textContent = 'Clipboard read blocked — press ⌘V / Ctrl+V in the box.';
     }
   }
 
